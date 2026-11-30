@@ -1,0 +1,5 @@
+# Podmíněné renderování
+
+Použijte `if` s časným návratem, pokud se mění celá obrazovka, nebo ternární výraz, pokud vybíráte mezi dvěma částmi JSX. `&&` se hodí k zobrazení volitelného prvku, ale vlevo má být podmínka jako `books.length > 0`: samotné `books.length && …` může vykreslit nulu.
+
+**Cvičení:** Pro prázdné pole zobrazte „V knihovně zatím nejsou žádné knihy“, jinak zobrazte počet knih. Ověřte obě větve.

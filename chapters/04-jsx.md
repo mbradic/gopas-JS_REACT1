@@ -1,0 +1,5 @@
+# JSX
+
+JSX spojuje značky s výrazy JavaScriptu. Výraz patří do složených závorek, například `{book.title}`. Značky uzavírejte (`<img />`) a sourozence ve vracené hodnotě seskupte do prvku nebo fragmentu `<>...</>`. Příkaz `if` patří před `return`, ne dovnitř složených závorek v JSX.
+
+**Cvičení:** Přidejte cvičné knize vlastnost `price` a zobrazte její název, autora a cenu. Opravte ukázku `<h2>{book.title}</h2><p>{book.author}<p>` tak, aby ji komponenta mohla vrátit.
