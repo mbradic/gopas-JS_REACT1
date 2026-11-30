@@ -8,7 +8,7 @@ Držte stav co nejblíž místu použití. Rozbalení detailu patří kartě, ro
 
 ## Demonstrace
 
-Přesuňte stav z rodiče, který jej používá ve dvou potomcích, a změnu předávejte callbackem.
+Ponechte sdílený stav ve společném rodiči, předejte jeho hodnotu dvěma potomkům přes props a požadavky na změnu předávejte zpět callbackem.
 
 ## Cvičení
 
