@@ -1,6 +1,12 @@
 # Vnořené routy
 
+## Teorie
+
 Rodičovská route může vykreslit sdílené rozvržení. Komponenta `LibraryLayout` zobrazí navigaci a `<Outlet />` jako místo pro aktuálního potomka. Indexová route je výchozí obsah na adrese rodiče; relativní cesta potomka se připojí za cestu rodiče.
+
+## Demonstrace
+
+Vytvořte společný layout s navigací a místem pro vnořený obsah.
 
 ```jsx
 <Route path="/books" element={<LibraryLayout />}>
@@ -9,4 +15,6 @@ Rodičovská route může vykreslit sdílené rozvržení. Komponenta `LibraryLa
 </Route>
 ```
 
-**Cvičení:** Vložte seznam a detail do stejného rozvržení. Při přechodu mezi `/books` a detailem vždy zůstane vidět společná navigace.
+## Cvičení
+
+Vložte seznam a detail do stejného rozvržení. Při přechodu mezi `/books` a detailem vždy zůstane vidět společná navigace.

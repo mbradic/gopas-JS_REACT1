@@ -1,6 +1,12 @@
 # Slice a funkcionální modul
 
+## Teorie
+
 Slice seskupí počáteční stav, redukce a generované tvůrce akcí související s jednou oblastí aplikace. Z modulu exportujte potřebné akce, reducer pro store a případně selektory. `createSlice` používá Immer: přiřazení do pracovní kopie v jeho redukcích vytvoří neměnnou aktualizaci. Mimo tuto pracovní kopii stav přímo neměňte.
+
+## Demonstrace
+
+Vytvořte slice pro knihy a připojte její reducer do store.
 
 ```js
 import { createSlice } from '@reduxjs/toolkit';
@@ -27,4 +33,6 @@ export const selectBooks = state => state.books.items;
 export default booksSlice.reducer;
 ```
 
-**Cvičení:** V samostatném modulu vytvořte `filterSlice` se stavem `{ query: '' }`, akcí `setQuery` a selektorem `selectQuery`. Připojte oba reducery do store pod klíče `books` a `filter`.
+## Cvičení
+
+V samostatném modulu vytvořte `filterSlice` se stavem `{ query: '' }`, akcí `setQuery` a selektorem `selectQuery`. Připojte oba reducery do store pod klíče `books` a `filter`.

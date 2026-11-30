@@ -1,6 +1,12 @@
 # Fetch API
 
+## Teorie
+
 `fetch` vrací příslib odpovědi. Síťová chyba příslib zamítne, ale HTTP odpověď s chybovým statusem jej obvykle splní, proto před převodem těla zkontrolujte `response.ok`.
+
+## Demonstrace
+
+Načtěte kolekci přes `fetch`, zkontrolujte odpověď a převeďte její tělo z JSON.
 
 ```js
 async function fetchBooks(url, signal) {
@@ -14,4 +20,6 @@ async function fetchBooks(url, signal) {
 
 `response.json()` je asynchronní a může selhat, pokud tělo není platný JSON. Ve výuce předpokládejte, že připravený endpoint při úspěchu vrací pole knih. Prázdné pole je platný výsledek, nikoli chyba.
 
-**Cvičení:** Načtěte knihy z připraveného endpointu. Rozlište čekání, úspěch s daty, úspěch bez dat a chybu; vyzkoušejte také neplatnou adresu.
+## Cvičení
+
+Načtěte knihy z připraveného endpointu. Rozlište čekání, úspěch s daty, úspěch bez dat a chybu; vyzkoušejte také neplatnou adresu.

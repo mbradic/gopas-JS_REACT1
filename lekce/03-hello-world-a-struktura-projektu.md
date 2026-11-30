@@ -1,6 +1,12 @@
 # Hello World a struktura projektu
 
+## Teorie
+
 V projektu založeném přes Vite obsahuje `index.html` prvek `#root`. Vstupní modul `src/main.jsx` přes `createRoot` z `react-dom/client` připojí do tohoto prvku komponentu `<App />`. Každou větší část obrazovky můžete přesunout do vlastního modulu a importovat ji do aplikace. Názvy komponent začínejte velkým písmenem, aby je JSX odlišilo od HTML značek.
+
+## Demonstrace
+
+Vytvořte komponentu, importujte ji do aplikace a vykreslete uvítací text.
 
 ```jsx
 function Welcome() {
@@ -17,4 +23,6 @@ export default function App() {
 }
 ```
 
-**Cvičení:** Přesuňte `Welcome` do `src/Welcome.jsx` a importujte ji do `src/App.jsx`. Na stránce ponechte titulek, uvítání a krátký popis.
+## Cvičení
+
+Přesuňte `Welcome` do `src/Welcome.jsx` a importujte ji do `src/App.jsx`. Na stránce ponechte titulek, uvítání a krátký popis.

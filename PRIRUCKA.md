@@ -114,50 +114,50 @@ Ukázky postupně přidávají knihy, vyhledávání, načítání z API a navig
 
 ### Pondělí: první aplikace a prezentace dat
 
-- [Co je React](chapters/01-co-je-react.md)
-- [Vývojové prostředí](chapters/02-vyvojove-prostredi.md)
-- [Hello World a struktura projektu](chapters/03-hello-world-a-struktura-projektu.md)
-- [JSX](chapters/04-jsx.md)
-- [Podmíněné renderování](chapters/05-podminene-renderovani.md)
-- [Opakované renderování](chapters/06-opakovane-renderovani.md)
-- [CSS, class, style](chapters/07-css-class-style.md)
+- [Co je React](lekce/01-co-je-react.md)
+- [Vývojové prostředí](lekce/02-vyvojove-prostredi.md)
+- [Hello World a struktura projektu](lekce/03-hello-world-a-struktura-projektu.md)
+- [JSX](lekce/04-jsx.md)
+- [Podmíněné renderování](lekce/05-podminene-renderovani.md)
+- [Opakované renderování](lekce/06-opakovane-renderovani.md)
+- [CSS, class, style](lekce/07-css-class-style.md)
 
 
 ### Úterý: interakce, stav a formuláře
 
-- [Interakce s uživatelem](chapters/08-interakce-s-uzivatelem.md)
-- [Události](chapters/09-udalosti.md)
-- [Správa stavu](chapters/10-sprava-stavu.md)
-- [Formuláře](chapters/11-formulare.md)
-- [Prezentace dat a formulář jako celek](chapters/12-prezentace-dat-a-formular-jako-celek.md)
+- [Interakce s uživatelem](lekce/08-interakce-s-uzivatelem.md)
+- [Události](lekce/09-udalosti.md)
+- [Správa stavu](lekce/10-sprava-stavu.md)
+- [Formuláře](lekce/11-formulare.md)
+- [Prezentace dat a formulář jako celek](lekce/12-prezentace-dat-a-formular-jako-celek.md)
 
 
 ### Středa: vlastnictví a sdílení stavu
 
-- [Stav komponenty](chapters/13-stav-komponenty.md)
-- [Properties](chapters/14-properties.md)
-- [Volba umístění stavu](chapters/15-volba-umisteni-stavu.md)
-- [Context](chapters/16-context.md)
-- [Externí state managery](chapters/17-externi-state-managery.md)
+- [Stav komponenty](lekce/13-stav-komponenty.md)
+- [Properties](lekce/14-properties.md)
+- [Volba umístění stavu](lekce/15-volba-umisteni-stavu.md)
+- [Context](lekce/16-context.md)
+- [Externí state managery](lekce/17-externi-state-managery.md)
 
 
 ### Čtvrtek: backend a hooky
 
-- [Fetch API](chapters/18-fetch-api.md)
-- [Asynchronní funkce a React](chapters/19-asynchronni-funkce-a-react.md)
-- [Inicializace a cleanup](chapters/20-inicializace-a-cleanup.md)
-- [Užitečné hooky](chapters/21-uzitecne-hooky.md)
+- [Fetch API](lekce/18-fetch-api.md)
+- [Asynchronní funkce a React](lekce/19-asynchronni-funkce-a-react.md)
+- [Inicializace a cleanup](lekce/20-inicializace-a-cleanup.md)
+- [Užitečné hooky](lekce/21-uzitecne-hooky.md)
 
 
 ### Pátek: navigace a React Redux
 
-- [React Router](chapters/22-react-router.md)
-- [Vnořené routy](chapters/23-vnorene-routy.md)
-- [Parametrické routy](chapters/24-parametricke-routy.md)
-- [Store](chapters/25-store.md)
-- [Akce a reducery](chapters/26-akce-a-reducery.md)
-- [Slice a funkcionální modul](chapters/27-slice-a-funkcionalni-modul.md)
-- [Store provider a funkcionální modul](chapters/28-store-provider-a-funkcionalni-modul.md)
+- [React Router](lekce/22-react-router.md)
+- [Vnořené routy](lekce/23-vnorene-routy.md)
+- [Parametrické routy](lekce/24-parametricke-routy.md)
+- [Store](lekce/25-store.md)
+- [Akce a reducery](lekce/26-akce-a-reducery.md)
+- [Slice a funkcionální modul](lekce/27-slice-a-funkcionalni-modul.md)
+- [Store provider a funkcionální modul](lekce/28-store-provider-a-funkcionalni-modul.md)
 
 ## Závěrečné ověření výsledku
 

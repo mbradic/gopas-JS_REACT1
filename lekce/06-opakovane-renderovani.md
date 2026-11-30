@@ -1,6 +1,12 @@
 # Opakované renderování
 
+## Teorie
+
 Metoda `map` převede pole dat na prvky JSX. `key` pomáhá Reactu poznat stejnou položku i po přidání, odebrání nebo přesunu jiných položek. Klíč musí být stabilní a jedinečný mezi sourozenci, proto použijte `book.id`, nikoli aktuální index ani náhodnou hodnotu vytvořenou při vykreslení.
+
+## Demonstrace
+
+Vykreslete seznam a předejte každé položce její identifikátor jako klíč.
 
 ```jsx
 <ul>
@@ -8,4 +14,6 @@ Metoda `map` převede pole dat na prvky JSX. `key` pomáhá Reactu poznat stejno
 </ul>
 ```
 
-**Cvičení:** Vykreslete čtyři knihy a změňte jejich pořadí. Každé knize musí zůstat její původní klíč.
+## Cvičení
+
+Vykreslete čtyři knihy a změňte jejich pořadí. Každé knize musí zůstat její původní klíč.
