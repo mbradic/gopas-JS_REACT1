@@ -56,6 +56,39 @@ Při ručním ověřování je užitečné ponechat si i referenci na výchozí 
 
 Přidejte knihu a změňte příznak přečtení pomocí akce a reduceru.
 
+1. **0–3 min – příprava:** Navazujte na `src/store.js` z lekce 25 s Redux Toolkitem 2; `filterReducer` a konfiguraci store ponechte. V `booksReducer` nahraďte dočasné vrácení stavu následujícími pravidly. Payload `added` je kompletní kniha s unikátním řetězcovým ID, `markedRead` dostane jen ID.
+
+   ```js
+   function booksReducer(state = { items: [] }, action) {
+     switch (action.type) {
+       case 'books/added':
+         return { ...state, items: [...state.items, action.payload] };
+       case 'books/markedRead':
+         return {
+           ...state,
+           items: state.items.map(book =>
+             book.id === action.payload ? { ...book, read: true } : book
+           ),
+         };
+       default:
+         return state;
+     }
+   }
+   ```
+
+2. **3–9 min – akce:** Dočasně v `main.jsx` importujte `store` z `./store` a postupně proveďte:
+
+   ```js
+   const book = { id: 'book-1', title: 'RUR', author: 'Karel Čapek', read: false };
+   store.dispatch({ type: 'books/added', payload: book });
+   const before = store.getState();
+   store.dispatch({ type: 'books/markedRead', payload: book.id });
+   console.log(before.books.items, store.getState().books.items);
+   ```
+
+   První výpis obsahuje `read: false`, druhý `read: true`; původní stav se nezměnil. ID připravujeme před dispatchí, ne v reduceru.
+3. **9–15 min – hranice:** Označte stejné ID znovu: zůstane `true`, nepřepne se. Odešlete `books/markedRead` s `'book-999'` a neznámý typ; obsah knih se nezmění. Stejnou akci s chybějícím ID vyzkoušejte i nad prázdným počátečním stavem, například před přidáním knihy. `added` duplicity nekontroluje: ověřte přidání stejného ID a vysvětlete, že jedinečnost musí zajistit volající nebo validace. Dočasné dispatch a výpisy odstraňte; odebrání navrhnou účastníci ve cvičení.
+
 ## Cvičení
 
 Navrhněte akce pro přidání, odebrání a označení knihy. Pro každou z nich určete obsah `payload` a očekávaný výsledek na stejném výchozím seznamu.

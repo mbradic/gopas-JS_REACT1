@@ -62,7 +62,18 @@ Diskuse: „Co se má stát, pokud uživatel otevře dvě knihy?“ Pro toto cvi
 
 ## Demonstrace
 
-Přidejte tlačítko, které přepíná viditelnost detailu knihy.
+1. **Příprava (3 min):** Otevřete dosavadní projekt Moje knihovna a spusťte vývojový server obvyklým příkazem projektu. Ve vykreslovaném seznamu použijte alespoň dvě knihy se stabilními různými `id`, např. `{ id: 'a', title: 'R.U.R.', description: 'Drama Karla Čapka.' }` a `{ id: 'b', title: 'Bílá nemoc' }`. Pokud se karta dosud nevykresluje jako samostatná komponenta, vyčleňte její JSX do `BookCard({ book })` a v seznamu použijte `books.map(book => <BookCard key={book.id} book={book} />)`. Zachovejte ostatní údaje karty.
+2. **Stav a tlačítko (5 min):** Do souboru komponenty importujte `useState` z `react`. Uvnitř `BookCard`, před `return`, napište `const [isOpen, setIsOpen] = useState(false);`. Pod název vložte skutečné tlačítko; funkci setteru nevolejte při renderu:
+
+   ```jsx
+   <button type="button" aria-expanded={isOpen}
+     onClick={() => setIsOpen(open => !open)}>
+     {isOpen ? 'Skrýt detail' : 'Zobrazit detail'}
+   </button>
+   ```
+
+3. **Detail (3 min):** Za tlačítko vložte `{isOpen && <p>{book.description || 'Popis není k dispozici.'}</p>}`. Vysvětlete, že jeden stav řídí zároveň text, atribut i přítomnost odstavce; náhradní text pokrývá chybějící či prázdný popis.
+4. **Ověření (4 min):** Obnovte stránku: obě karty jsou zavřené a mají `aria-expanded="false"`. První kartu otevřete a znovu zavřete; sledujte text a atribut v nástrojích prohlížeče. Pak otevřete obě karty a ověřte, že druhá ukáže náhradní text a změna jedné nezmění druhou. Pomocí Tab a Enter nebo mezerníku vyzkoušejte tlačítko i bez myši.
 
 ## Cvičení
 

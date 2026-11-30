@@ -62,6 +62,28 @@ Pro rozbor dejte vedle sebe zápisy `<p>{book.author}</p>` a `<p>{book.author}<p
 
 Zobrazte hodnotu proměnné a složte několik značek do jedné komponenty.
 
+1. V běžící aplikaci otevřete `src/App.jsx`. Vytvořte objekt knihy a nejprve vypište jeho název:
+
+   ```jsx
+   const book = { title: 'R.U.R.', author: 'Karel Čapek' };
+
+   export default function App() {
+     return (
+       <main>
+         <h1>Moje knihovna</h1>
+         <article>
+           <h2>{book.title}</h2>
+           <p>Autor: {book.author}</p>
+         </article>
+       </main>
+     );
+   }
+   ```
+
+2. Postupně přidejte odstavec s autorem a obalte obsah prvkem `main`, jak ukazuje výsledná ukázka. Vysvětlete rozdíl mezi textem a výrazem ve složených závorkách.
+3. Změňte název v objektu, uložte soubor a ověřte aktualizaci. Pro srovnání krátce nahraďte `{book.title}` doslovným textem `book.title` a poté vraťte správný výraz.
+4. Předveďte chybu neuzavřené značky a její hlášení, opravte ji a ověřte, že se zobrazují nadpis i autor. Připomeňte, že více sourozenců potřebuje společný kořen nebo fragment.
+
 ## Cvičení
 
 Přidejte cvičné knize vlastnost `price` a zobrazte její název, autora a cenu. Opravte ukázku `<h2>{book.title}</h2><p>{book.author}<p>` tak, aby ji komponenta mohla vrátit.

@@ -51,6 +51,40 @@ Pro krátké společné zamyšlení nechte účastníky navrhnout strom `App →
 
 Porovnejte ruční změnu DOM s vykreslením komponenty.
 
+1. Připravte dvě oddělené ukázky: jednoduchou HTML stránku pro první část a již spuštěný React projekt pro druhou. V HTML stránce vložte následující značky a skript:
+
+   ```html
+   <p id="status">Nepřečteno</p>
+   <button id="mark" type="button">Označit jako přečtené</button>
+   <script>
+     document.querySelector('#mark').addEventListener('click', () => {
+       document.querySelector('#status').textContent = 'Přečteno';
+     });
+   </script>
+   ```
+
+2. Otevřete stránku a klikněte na tlačítko. Ukažte, že obsluha přímo vyhledává a mění text konkrétního DOM prvku.
+3. V připraveném React projektu nahraďte obsah `src/App.jsx` následující komponentou; neprovádějte ruční změnu DOM prvku spravovaného Reactem:
+
+   ```jsx
+   import { useState } from 'react';
+
+   export default function App() {
+     const [read, setRead] = useState(false);
+     return (
+       <main>
+         <p>{read ? 'Přečteno' : 'Nepřečteno'}</p>
+         <button type="button" onClick={() => setRead(true)}>
+           Označit jako přečtené
+         </button>
+       </main>
+     );
+   }
+   ```
+
+4. V prohlížeči ověřte počáteční text a kliknutí. Ukažte cestu od události přes `setRead(true)` k novému popisu UI; detaily hooku proberete později. Opakované kliknutí ponechá stav „Přečteno“.
+5. Porovnejte obě ukázky: v první obsluha upravuje prvek, ve druhé mění stav a text je z něj odvozen. Upozorněte, že opětovné vykreslení komponenty neznamená automaticky přepsání celého DOM.
+
 ## Cvičení
 
 Nakreslete rozhraní knihovny jako strom komponent. U karty knihy určete, co se změní po označení knihy jako přečtené.

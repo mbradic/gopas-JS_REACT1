@@ -37,6 +37,28 @@ Podmínky by měly vycházet z významu dat, ne jen z jejich náhodné reprezent
 
 Zobrazte odlišné stavy „načítám“, „bez výsledků“ a „mám výsledky“.
 
+1. V `src/App.jsx` připravte ukázku se stavem načítání a polem knih. Pro tuto demonstraci měňte hodnoty ručně ve zdrojovém kódu; skutečné načítání přijde později:
+
+   ```jsx
+   const loading = true;
+   const books = [];
+
+   export default function App() {
+     if (loading) return <p>Načítám…</p>;
+     return (
+       <main>
+         {books.length === 0
+           ? <p>V knihovně zatím nejsou žádné knihy.</p>
+           : <p>Počet knih: {books.length}</p>}
+       </main>
+     );
+   }
+   ```
+
+2. Uložte soubor a ověřte „Načítám…“. Změňte `loading` na `false` a ověřte zprávu o prázdné knihovně.
+3. Doplňte do `books` alespoň jednu knihu, například `{ id: 'book-1', title: 'R.U.R.' }`, a ověřte zobrazení počtu. Vysvětlete, proč kontrola načítání předchází kontrole prázdného pole.
+4. Krátce porovnejte `books.length && <p>Máme knihy</p>` s `books.length > 0 && <p>Máme knihy</p>` pro prázdné pole: první výraz může zobrazit `0`. Použijte druhý zápis a po ukázce jej případně odstraňte.
+
 ## Cvičení
 
 Pro prázdné pole zobrazte „V knihovně zatím nejsou žádné knihy“, jinak zobrazte počet knih. Ověřte obě větve.

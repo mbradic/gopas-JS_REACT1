@@ -95,6 +95,50 @@ Potom nabídněte dva scénáře: tři jednoduché komponenty sdílející jeden
 
 Předveďte tok změny v externím správci: stav, požadavek na změnu a aktualizované UI.
 
+1. **0–5 min – příprava:** Vytvořte v projektu dočasnou samostatnou demonstraci, abyste nepřepsali Moje knihovna z lekce 15. Neinstalujte knihovnu: malý ruční store níže pouze názorně představuje externí správu stavu. Použijte React s `useSyncExternalStore`, importovaným z `react`. Store je mimo komponenty a po obnovení stránky se inicializuje znovu.
+2. **5–15 min – stav, odběr a operace:** Mimo komponentu připravte store. `getSnapshot` vrací stejný objekt až do změny; každá skutečná změna vytvoří nový. `subscribe` vrací odhlašovací funkci. `markRead` je opakovatelná operace, nikoli přepínač.
+
+   ```jsx
+   let state = { books: [
+     { id: 'b7', title: 'React', read: false },
+     { id: 'b8', title: 'JavaScript', read: false },
+   ] };
+   const listeners = new Set();
+   const subscribe = listener => {
+     listeners.add(listener);
+     return () => listeners.delete(listener);
+   };
+   const getSnapshot = () => state;
+   function markRead(id) {
+     if (!state.books.some(book => book.id === id && !book.read)) return;
+     state = { ...state, books: state.books.map(book =>
+       book.id === id ? { ...book, read: true } : book
+     ) };
+     listeners.forEach(listener => listener());
+   }
+   ```
+
+3. **15–23 min – připojení UI:** V témže souboru přidejte následující komponenty a dočasně vykreslete `<StoreDemo />` z `App`. Obě komponenty odebírají stejný snapshot; počet je odvozený, není druhou kopií stavu. Pro tuto čistě prohlížečovou ukázku není potřeba serverový snapshot.
+
+   ```jsx
+   function ReadCount() {
+     const { books } = useSyncExternalStore(subscribe, getSnapshot);
+     return <p>Přečteno: {books.filter(book => book.read).length}</p>;
+   }
+   function StoreDemo() {
+     const { books } = useSyncExternalStore(subscribe, getSnapshot);
+     return <>
+       <ReadCount />
+       {books.map(book => <p key={book.id}>
+         {book.title}: {book.read ? 'přečtená' : 'nepřečtená'}{' '}
+         <button type="button" onClick={() => markRead(book.id)}>Označit</button>
+       </p>)}
+     </>;
+   }
+   ```
+
+4. **23–30 min – ověření a návrat:** Klikněte na `b7`: změní se karta i počet z 0 na 1. Druhé kliknutí počet nezvýší; zavolání `markRead('neexistuje')` v kódu nic nezmění. Dočasně nastavte počáteční `books: []` a ověřte nulu bez položek, potom data vraťte. Popište rozdíl mezi tímto výukovým store a API skutečné knihovny: žádná akce ani selector tu nejsou povinným univerzálním rozhraním. Po ukázce vraťte vykreslení původní knihovny; další lekce pracují s `fetch`, nikoli s tímto store.
+
 ## Cvičení
 
 Navrhněte rozhraní pro sdílený seznam a filtr: jak je přečíst a jak požádat o `addBook`, `markRead` nebo `setQuery`. Rozhodněte, co má zůstat v kartě a co ve formuláři.

@@ -144,6 +144,40 @@ useEffect(() => {
 
 Zde `url` a `attempt` pocházejí z komponenty, `setResult` z `useState` a `fetchBooks` je funkce definovaná mimo komponentu. Zrušení při úklidu brání tomu, aby starý požadavek přepsal výsledek nového.
 
+1. **0–5 min – příprava:** Použijte `fetchBooks` a soubory `/books.json`, `/empty-books.json` a `/invalid-books.json` z lekce 18. Importujte `useEffect`, `useState` a exportovanou `fetchBooks`. Dočasně místo seznamu knihovny vykreslete komponentu `BooksLoader` níže; úspěšná odpověď je autoritativní pole knih, místní změny při novém načtení nezachovává.
+2. **5–15 min – stav a efekt:** Definujte komponentu a na označené místo vložte celý existující efekt výše, beze změny. Callback efektu je synchronní, vnitřní `load` asynchronní.
+
+   ```jsx
+   function BooksLoader({ url }) {
+     const [attempt, setAttempt] = useState(0);
+     const [result, setResult] = useState({ status: 'loading' });
+     // Sem vložte ukázkový useEffect z této demonstrace.
+     if (result.status === 'loading') return <p>Načítání…</p>;
+     if (result.status === 'error') return <>
+       <p>Načtení selhalo: {result.message}</p>
+       <button type="button" onClick={() => setAttempt(n => n + 1)}>
+         Zkusit znovu
+       </button>
+     </>;
+     if (result.books.length === 0) return <p>Zatím žádné knihy.</p>;
+     return <ul>{result.books.map(book =>
+       <li key={book.id}>{book.title}</li>
+     )}</ul>;
+   }
+   ```
+
+3. **15–22 min – změna zdroje:** V rodiči přidejte `const [url, setUrl] = useState('/books.json');` a vykreslete `<BooksLoader url={url} />` spolu s tlačítky, která nastaví `/books.json`, `/empty-books.json` a `/invalid-books.json`. Přidejte i podmíněné zobrazení: `const [show, setShow] = useState(true);`, tlačítko s `onClick={() => setShow(s => !s)}` a místo loaderu `{show && <BooksLoader url={url} />}`. Tím lze komponentu skutečně odebrat, nejen skrýt.
+4. **22–30 min – ověření:** V Network zapněte zpomalení, přepněte zdroje a sledujte načítání, knihu, prázdný úspěch a chybu neplatného JSON; při zapnutém Offline vyzkoušejte chybu a po vypnutí tlačítko opakování. Během načítání komponentu odeberte a znovu vložte; zrušení nesmí vyvolat chybovou zprávu nové instance.
+
+   Pro řízený souběh dočasně v `load` nahraďte řádek s `await fetchBooks` těmito dvěma řádky:
+
+   ```js
+   const books = await fetchBooks(url, controller.signal);
+   if (url === '/books.json') await new Promise(resolve => setTimeout(resolve, 3000));
+   ```
+
+   Po dokončení GET pro knihy během tří sekund přepněte na prázdný zdroj B. I po uplynutí zpoždění A musí zůstat prázdný výsledek B: kontrola signálu za prodlevou ignoruje stará data, i když prodlevu `abort` nezruší. Poté prodlevu odstraňte, vypněte zpomalení a vraťte knihovnu; ve Strict Mode nepočítejte s přesně jedním GET.
+
 ## Cvičení
 
 Při chybě zobrazte tlačítko „Zkusit znovu“, které zvýší `attempt`. V prohlížeči zpomalte síť a ověřte, že během požadavku vidíte stav načítání.

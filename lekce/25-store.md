@@ -41,6 +41,25 @@ Při návrhu si nakreslete kořenový objekt a vyznačte vlastníka každé vět
 
 Vytvořte store pro stav knihovny.
 
+1. **0–3 min – příprava:** V projektu aplikace zkontrolujte závislosti; příklad používá Redux Toolkit 2. Pokud chybí, spusťte v projektu `npm install @reduxjs/toolkit@2`. Nepřidávejte jej do repozitáře s texty lekcí. Store zatím nepřipojujte k Reactu.
+2. **3–9 min – vytvoření:** V `src/store.js` připravte dočasné obyčejné reducery s počátečními hodnotami a konfiguraci. Vracení stavu pro každou akci zde záměrně ještě žádné změny neprovádí; v dalších lekcích je nahradíme.
+
+   ```js
+   import { configureStore } from '@reduxjs/toolkit';
+
+   function booksReducer(state = { items: [] }, action) {
+     return state;
+   }
+   function filterReducer(state = { query: '' }, action) {
+     return state;
+   }
+   export const store = configureStore({
+     reducer: { books: booksReducer, filter: filterReducer },
+   });
+   ```
+
+3. **9–15 min – ověření:** Dočasně v `src/main.jsx` importujte `store` z `./store` a vypište `console.log(store.getState())`; v konzoli očekávejte `{ books: { items: [] }, filter: { query: '' } }`. Zkuste `store.dispatch({ type: 'unknown' })` a znovu vypište stav: obsah zůstane stejný. Nepřepisujte získaný objekt. Pomocné výpisy a dispatch po ověření odstraňte; store a reducery ponechte pro lekci 26. Připomeňte, že `getState()` samotné nepřihlásí React k aktualizacím.
+
 ## Cvičení
 
 Navrhněte tento tvar stavu a po vytvoření redukcí v následujících kapitolách ho ověřte pomocí `store.getState()`. Rozepsané hodnoty formuláře a rozbalení karty ponechte lokální.

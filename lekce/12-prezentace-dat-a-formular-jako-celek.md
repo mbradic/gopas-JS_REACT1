@@ -39,7 +39,44 @@ Pro cvičení zdůrazněte kontrolu celého toku: začít bez knih, přidat dvě
 
 ## Demonstrace
 
-Přidejte novou knihu do vykresleného seznamu bez přímé změny DOM.
+1. **Příprava (4 min):** Navažte na `BookForm`, `BookCard` a rodiče z lekcí 10–11. Rodič vlastní `const [books, setBooks] = useState([])` (s importem `useState` z `react`); pro tuto ukázku začněte prázdným polem. `BookForm` ověřuje neprázdný oříznutý název a volá synchronní `onAddBook` s `{ title, author }`; karta již umí zobrazit detail a zavolat `onMarkRead(book.id)`.
+2. **Přidání (5 min):** V rodiči ponechte nebo doplňte funkci z minulé lekce. `crypto.randomUUID()` vyžaduje podporovaný prohlížeč a zabezpečený kontext, například localhost:
+
+   ```jsx
+   function addBook(data) {
+     const newBook = { ...data, id: crypto.randomUUID(), read: false };
+     setBooks(previous => [...previous, newBook]);
+   }
+   ```
+
+   Vraťte `<BookForm onAddBook={addBook} />`. ID vytvářejte při přidání, ne uvnitř renderu ani updateru.
+3. **Označení a vykreslení (9 min):** V tomtéž rodiči přidejte obsluhu a odvozený počet; nenahrazujte jimi místní stav detailu karty:
+
+   ```jsx
+   function markRead(id) {
+     setBooks(previous => previous.map(book =>
+       book.id === id ? { ...book, read: true } : book
+     ));
+   }
+   const readCount = books.filter(book => book.read).length;
+   ```
+
+   Za formulář vložte JSX níže. `BookCard` čte `book.title`, `book.author` a `book.read`, případně u chybějícího autora zobrazí „Neuveden“; tlačítko označení volá předanou funkci s ID. Pokud tento text v kartě chybí, doplňte jej.
+
+   ```jsx
+   <p>Přečteno: {readCount}</p>
+   {books.length === 0 ? <p>Knihovna je zatím prázdná.</p> : (
+     <ul>
+       {books.map(book => (
+         <li key={book.id}>
+           <BookCard book={book} onMarkRead={markRead} />
+         </li>
+       ))}
+     </ul>
+   )}
+   ```
+
+4. **Ověření toku (7 min):** Na prázdné stránce ověřte zprávu a počet 0. Přidejte postupně dvě knihy, třeba i se stejným názvem, ale různými autory: zpráva zmizí, obě zůstanou v pořadí přidání a formulář se pokaždé vyčistí. Označte druhou jako přečtenou dvakrát: jen její text se změní a počet zůstane 1. Pokus s názvem tvořeným mezerami nesmí přidat kartu ani smazat autora. U nové knihy bez popisu ověřte náhradní text detailu. Ukažte cestu callback → `setBooks` → nový render; DOM nikde ručně neupravujte.
 
 ## Cvičení
 

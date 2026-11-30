@@ -71,6 +71,41 @@ Pro kontrolu návrhu si účastníci mohou zapsat tabulku vstupů a výsledků: 
 
 Vytvořte route detailu knihy s identifikátorem v URL.
 
+1. **0–4 min – příprava dat:** Navazujte na vnořenou route `:bookId` a layout z lekce 23; používejte React Router 6 a importy z `react-router-dom`. Pro samostatnou ukázku vytvořte `src/books.js` se sdíleným úplným synchronním seznamem (nebo použijte existující společný zdroj se stejným tvarem):
+
+   ```js
+   export const books = [
+     { id: 'book-1', title: 'RUR', author: 'Karel Čapek', read: false },
+     { id: 'book-2', title: 'Bílá nemoc', author: 'Karel Čapek', read: false },
+   ];
+   ```
+
+   Seznam a detail musí číst stejná data; u skutečného načítání použijte společného vlastníka a stavy načítání/chyby, nikoli tuto statickou náhradu.
+2. **4–10 min – odkazy a detail:** V souboru se stránkami importujte `books` z `./books` (cestu přizpůsobte umístění) a `Link`, `useParams` z `react-router-dom`. V `BookListPage` nahraďte dočasný odkaz výpisem:
+
+   ```jsx
+   <ul>{books.map(book => (
+     <li key={book.id}>
+       <Link to={`/books/${encodeURIComponent(book.id)}`}>{book.title}</Link>
+     </li>
+   ))}</ul>
+   ```
+
+   Nahraďte dočasnou `BookDetailPage`:
+
+   ```jsx
+   function BookDetailPage() {
+     const { bookId } = useParams();
+     const book = books.find(item => item.id === bookId);
+     if (!book) return <p>Kniha nebyla nalezena. <Link to="/books">Zpět na seznam</Link></p>;
+     return <article><h2>{book.title}</h2><p>{book.author}</p></article>;
+   }
+   ```
+
+   Route z lekce 23 ponechte beze změny. Pro názorná ID `book-1` a `book-2` se používají řetězce, nikoli indexy.
+3. **10–15 min – průchod:** Otevřete oba odkazy a přímo přejděte z `/books/book-1` na `/books/book-2`; ověřte odpovídající název a autora, společný layout i návrat na seznam. Změňte pořadí položek v poli a ověřte, že stejné URL stále vede ke stejné knize.
+4. **15–20 min – hranice:** Otevřete `/books/book-999`, ověřte zprávu a návratový odkaz; vyzkoušejte také prázdné pole. U asynchronních dat ukažte variantu `BookDetailPage({ books, status })` z teorie: předejte jí vždy pole a skutečný stav zdroje, před `find` rozlište načítání a chybu a „nenalezena“ zobrazte až po úspěšném načtení úplného seznamu. Přímé otevření detailu vyžaduje fallback serveru.
+
 ## Cvičení
 
 Přidejte ke každé kartě odkaz na její detail. Vyzkoušejte známý i neexistující identifikátor přímo v adresním řádku.

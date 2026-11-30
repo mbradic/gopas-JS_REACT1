@@ -121,6 +121,25 @@ V demonstraci oddělte čistý výpočet od vedlejšího účinku. Ve cvičení 
 
 Vytvořte vlastní hook pro načítání dat nebo odvozenou hodnotu a odlište výpočet od vedlejšího účinku.
 
+1. **0–5 min – příprava:** Navazujte na `Library`, `SearchBox` a `BookList` z lekce 15. Použijte alespoň knihy `React` a `JavaScript` se stabilními ID a řetězcovými názvy. `books` a `markRead` zůstávají v rodiči. Importujte `useState` a `useRef` z Reactu; případně upravte importy podle rozdělení komponent do souborů.
+2. **5–15 min – vlastní hook:** Mimo komponentu vytvořte `useBookFilter(books)` přesně podle ukázky v teorii: pomocí `useState('')` vlastní `query`, vypočte `normalizedQuery` a `visibleBooks` přes `filter` a vrátí `{ query, setQuery, visibleBooks }`. V `Library` nahraďte původní místní `query` a výpočet jediným voláním:
+
+   ```jsx
+   const { query, setQuery, visibleBooks } = useBookFilter(books);
+   ```
+
+   Volání je na nejvyšší úrovni rodiče; `SearchBox` dál dostává `query` a `onQueryChange={setQuery}`, `BookList` dostává `visibleBooks` jako `books` a původní `onMarkRead={markRead}`. Neponechávejte duplicitní deklarace ani stav pro výsledek. Odvození při renderu nepotřebuje efekt.
+3. **15–22 min – ref a účinek:** V `SearchBox` vytvořte `const inputRef = useRef(null);`, přidejte `ref={inputRef}` k řízenému `<input>` a vedle něj tlačítko:
+
+   ```jsx
+   <button type="button" onClick={() => inputRef.current?.focus()}>
+     Hledat
+   </button>
+   ```
+
+   Zabalte sourozence do fragmentu. Kliknutí přesouvá fokus až v obsluze, kdežto filtrování je čistý výpočet při renderu. `value` a `onChange` zachovejte. Pro malý seznam nepřidávejte `useMemo` bez měření; při jeho případném předvedení musí mít čistý výpočet závislosti `[books, query]`.
+4. **22–30 min – ověření:** Prázdný dotaz zobrazí obě knihy, `react` najde `React`, `xyz` žádnou; jiná velikost písmen název nemění. Zkontrolujte rozdílné zprávy pro prázdnou knihovnu a nulovou shodu. Při dotazu `react` dočasně přidejte v `Library` tlačítko s `onClick={() => setBooks(previous => [...previous, { id: 'b3', title: 'React 2', read: false }])}` a klikněte jednou: nová kniha se objeví bez obnovení filtru. Tlačítko poté odeberte; pro opakování pokusu začněte s původními daty, aby se ID neduplikovalo. Tlačítko hledání zaměří vstup a psaní dál filtruje. Případná druhá samostatná instance hooku má vlastní dotaz, sdílení zde zajišťuje jediné volání v `Library`.
+
 ## Cvičení
 
 Vytvořte `useBookFilter(books)`, který přes `useState('')` spravuje dotaz a vrací `query`, `setQuery` a `visibleBooks`. Porovnejte názvy bez ohledu na velikost písmen a ověřte prázdný dotaz, shodu i nulový počet výsledků.

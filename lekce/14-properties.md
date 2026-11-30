@@ -74,7 +74,44 @@ Při demonstraci sledujte cestu od rodičových `books` přes seznam ke kartě a
 
 ## Demonstrace
 
-Vykreslete opakovaně použitelnou kartu s názvem, autorem a obslužnou funkcí předanými jako props.
+1. **Příprava (3 min):** Navažte na rodiče se stavem `books`, funkcí `markRead(id)` a odvozeným `visibleBooks` z lekcí 12–13. Připravte dvě knihy s různými stabilními `id`, názvy a autory, jednu lze ponechat bez autora. Zachovejte formulář, filtr i nezávislé rozbalování detailu.
+2. **Rozhraní karty (5 min):** Upravte dosavadní `BookCard`, aby přijímala jednotlivé props namísto objektu `book`. Ponechte v souboru import `useState` z `react`. `onMarkRead` zde nebere argument: konkrétní ID naváže seznam v dalším kroku.
+
+   ```jsx
+   function BookCard({ title, author, description, read, onMarkRead }) {
+     const [isOpen, setIsOpen] = useState(false);
+     return (
+       <article>
+         <h3>{title}</h3>
+         <p>Autor: {author || 'Neuveden'}</p>
+         <p>{read ? 'Přečtená' : 'Nepřečtená'}</p>
+         <button type="button" onClick={onMarkRead}>Označit jako přečtenou</button>
+         <button type="button" aria-expanded={isOpen}
+           onClick={() => setIsOpen(open => !open)}>
+           {isOpen ? 'Skrýt detail' : 'Zobrazit detail'}
+         </button>
+         {isOpen && <p>{description || 'Popis není k dispozici.'}</p>}
+       </article>
+     );
+   }
+   ```
+
+3. **Seznam a callback (4 min):** Vyčleňte dosavadní mapování do `BookList`; předává hodnoty dolů a identifikátor zpět až při kliknutí. V rodiči zachovejte rozlišení prázdné knihovny a prázdného výsledku hledání a v neprázdné větvi použijte `<BookList books={visibleBooks} onMarkRead={markRead} />`.
+
+   ```jsx
+   function BookList({ books, onMarkRead }) {
+     return <ul>{books.map(book => (
+       <li key={book.id}>
+         <BookCard title={book.title} author={book.author}
+           description={book.description} read={book.read}
+           onMarkRead={() => onMarkRead(book.id)} />
+       </li>
+     ))}</ul>;
+   }
+   ```
+
+   `key` slouží Reactu na prvku `li`, karta jej jako prop nedostane. Nevolejte `onMarkRead(book.id)` přímo při vykreslení.
+4. **Ověření (3 min):** Zkontrolujte odlišné názvy a autory i náhradní text chybějícího autora. Označte druhou kartu: změní se jen ona a odvozený počet; opakované označení počet nezvýší. Otevřete detail jedné karty a ověřte nezávislost druhé. Vyhledejte knihu a dotaz smažte; ověřte správné údaje i zachované přidávání. Při chybě porovnejte názvy předaných a přijímaných props.
 
 ## Cvičení
 

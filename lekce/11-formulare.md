@@ -103,7 +103,57 @@ Nechte účastníky vysvětlit, proč se obsluha váže na formulář a ne pouze
 
 ## Demonstrace
 
-Vytvořte formulář pro přidání knihy, zpracujte odeslání a po úspěšném přidání vymažte pole.
+1. **Příprava (3 min):** V projektu vytvořte `BookForm` a importujte do jeho souboru `useState` z `react`. Předpokládejte jedinou instanci formuláře na stránce, synchronní callback `onAddBook` a volitelný autor. Normální návrat callbacku zde znamená úspěch; asynchronní ukládání zatím neřešíme.
+2. **Řízené hodnoty (7 min):** Do komponenty vložte tři stavy a obsluhu. Napište nejprve pole a sledujte, že se při psaní mění hodnoty; pak doplňte validaci a vyčištění:
+
+   ```jsx
+   function BookForm({ onAddBook }) {
+     const [title, setTitle] = useState('');
+     const [author, setAuthor] = useState('');
+     const [titleError, setTitleError] = useState('');
+
+     function handleSubmit(event) {
+       event.preventDefault();
+       const cleanTitle = title.trim();
+       const cleanAuthor = author.trim();
+       if (!cleanTitle) {
+         setTitleError('Zadejte název knihy.');
+         return;
+       }
+       setTitleError('');
+       onAddBook({ title: cleanTitle, author: cleanAuthor });
+       setTitle('');
+       setAuthor('');
+     }
+
+     return (
+       <form onSubmit={handleSubmit}>
+         <label htmlFor="book-title">Název knihy</label>
+         <input id="book-title" value={title}
+           onChange={event => setTitle(event.target.value)}
+           aria-invalid={Boolean(titleError)}
+           aria-describedby={titleError ? 'book-title-error' : undefined} />
+         {titleError && <p id="book-title-error">{titleError}</p>}
+         <label htmlFor="book-author">Autor</label>
+         <input id="book-author" value={author}
+           onChange={event => setAuthor(event.target.value)} />
+         <button type="submit">Přidat knihu</button>
+       </form>
+     );
+   }
+   ```
+
+   Chyba se zde přehodnotí při dalším odeslání. Nepřidávejte `required`, aby ukázku prázdného názvu zpracovala vlastní validace.
+3. **Předání rodiči (8 min):** V rodiči, který vlastní stav `books` a `setBooks` z lekce 10, vytvořte funkci níže a vykreslete `<BookForm onAddBook={addBook} />` vedle existujícího seznamu. `crypto.randomUUID()` předpokládá podporu prohlížeče v zabezpečeném kontextu, např. na localhostu. ID vzniká jednou mimo updater; nová karta může mít prázdný popis.
+
+   ```jsx
+   function addBook(data) {
+     const newBook = { ...data, id: crypto.randomUUID(), read: false };
+     setBooks(previous => [...previous, newBook]);
+   }
+   ```
+
+4. **Ověření (7 min):** Odešlete prázdný název a potom jen mezery s vyplněným autorem: objeví se chyba, nepřibude kniha a hodnoty zůstanou. Zadejte `  R.U.R.  ` a autora, stiskněte Enter: přibude `R.U.R.`, chyba zmizí a obě pole se vyčistí bez obnovení stránky. Přidejte platný název bez autora a ověřte, že je přijat. Projděte pole a tlačítko klávesou Tab; v inspektoru ověřte propojení chyby s názvem.
 
 ## Cvičení
 

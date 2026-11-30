@@ -124,6 +124,27 @@ async function fetchBooks(url, signal) {
 
 `response.json()` je asynchronní a může selhat, pokud tělo není platný JSON. Ve výuce předpokládejte, že připravený endpoint při úspěchu vrací pole knih. Prázdné pole je platný výsledek, nikoli chyba.
 
+1. **0–5 min – příprava:** V běžícím výukovém projektu připravte na stejném původu statické soubory: ve Vite například `public/books.json` s obsahem `[{"id":"b1","title":"Bílá nemoc","read":false}]`, `public/empty-books.json` s `[]` a `public/invalid-books.json` s neplatným JSON, například `{`. Ověřte v prohlížeči, že první soubor je dostupný na `/books.json`. Při jiném serveru použijte jeho veřejný adresář. Nejde o zapisovací API; pro ukázku stačí GET.
+2. **5–12 min – pomocná funkce:** Zapište výše uvedenou `fetchBooks` například do `src/fetchBooks.js` jako `export async function fetchBooks(...)` (tělo ponechte stejné). `url` je cesta ke kolekci, `signal` může být vynechán. Ukažte, že kontrola `ok` předchází `json()` a že funkce neřídí vzhled komponenty.
+3. **12–20 min – spusťte a sledujte:** V dočasné komponentě importujte funkci a zobrazte tlačítko s obsluhou níže; výsledek zatím čtěte v konzoli. `url` můžete při jednotlivých pokusech měnit v definici komponenty.
+
+   ```jsx
+   const url = '/books.json';
+   async function handleLoad() {
+     try {
+       const books = await fetchBooks(url);
+       console.log('Knihy:', books);
+     } catch (error) {
+       console.error('Načtení selhalo:', error);
+     }
+   }
+   // V JSX komponenty:
+   <button type="button" onClick={handleLoad}>Načíst knihy</button>
+   ```
+
+   V Network vyberte GET `/books.json`, ukažte status a tělo a porovnejte JSON s polem v konzoli. Chybu zachycujete v obsluze, takže nevznikne neošetřené zamítnutí.
+4. **20–25 min – hranice:** Postupně použijte `/empty-books.json` (úspěch s `[]`), neexistující `/missing-books.json` (ověřte v Network skutečný 404; některé servery vracejí místo 404 HTML aplikace) a `/invalid-books.json` (úspěšný status, ale chyba při `json()`). Pokud vývojový server vrací HTML místo 404, spusťte z adresáře `public` druhý terminál s `python3 -m http.server 8000`, otevřete `http://localhost:8000/missing-books.json` a v jeho konzoli prohlížeče ověřte například `fetch('/missing-books.json').then(r => console.log(r.status, r.ok))`; server vrací 404 a `false`. Server pak ukončete. Pomocí režimu Offline v Network vyzkoušejte síťovou chybu, pak režim vypněte. Stav načítání, prázdna a chyby do UI doplní cvičení a následující lekce; soubory i funkci lze pro ně ponechat.
+
 ## Cvičení
 
 Načtěte knihy z připraveného endpointu. Rozlište čekání, úspěch s daty, úspěch bez dat a chybu; vyzkoušejte také neplatnou adresu.

@@ -45,6 +45,46 @@ Při společné kontrole návrhu hledejte také opačnou chybu: rodič uchováv�
 
 Ponechte sdílený stav ve společném rodiči, předejte jeho hodnotu dvěma potomkům přes props a požadavky na změnu předávejte zpět callbackem.
 
+1. **0–3 min – příprava:** V projektu Moje knihovna z minulé lekce ponechte `BookList` a `BookCard` s rozhraním z lekce 14. V jejich společném rodiči `Library` připravte dvě knihy se stabilními ID a názvy; importujte `useState` z Reactu. `title` je vždy řetězec, `read` boolean. Rodiče vykreslete z `App`.
+2. **3–8 min – společný vlastník:** Do `Library` vložte stav a výpočet. `query` ani `books` nevytvářejte znovu v potomcích; `visibleBooks` není další stav.
+
+   ```jsx
+   const [books, setBooks] = useState([
+     { id: 'b1', title: 'React', author: 'Eva', read: false },
+     { id: 'b2', title: 'JavaScript', author: 'Jan', read: false },
+   ]);
+   const [query, setQuery] = useState('');
+   const visibleBooks = books.filter(book =>
+     book.title.toLocaleLowerCase().includes(query.toLocaleLowerCase())
+   );
+   function markRead(id) {
+     setBooks(previous => previous.map(book =>
+       book.id === id ? { ...book, read: true } : book
+     ));
+   }
+   ```
+
+3. **8–12 min – propojení:** V `Library` vykreslete řízený vstup, shrnutí a seznam. `SearchBox` a `SearchSummary` dostávají stejné `query` od rodiče; pole navíc přijímá callback. Seznam již podle lekce 14 předává `onMarkRead(book.id)` kartě až při kliknutí. Zprávy o prázdné knihovně a nenalezené shodě rozlišujte podle původního pole.
+
+   ```jsx
+   function SearchBox({ query, onQueryChange }) {
+     return <input aria-label="Hledat knihu" value={query}
+       onChange={event => onQueryChange(event.target.value)} />;
+   }
+   function SearchSummary({ query }) {
+     return <p>Hledaný text: {query || '(prázdný)'}</p>;
+   }
+   // V návratu Library:
+   <SearchBox query={query} onQueryChange={setQuery} />
+   <SearchSummary query={query} />
+   {books.length === 0 ? <p>Knihovna je prázdná.</p> :
+     visibleBooks.length === 0 ? <p>Žádná shoda.</p> :
+       <BookList books={visibleBooks} onMarkRead={markRead} />}
+   ```
+
+   Prvky v návratu zabalte například do fragmentu. Ukažte tok `SearchBox → setQuery → Library → SearchBox a SearchSummary` i předání odvozeného seznamu do `BookList`; karta nežádá sourozence přímo.
+4. **12–15 min – ověření:** Prázdný dotaz ukáže obě knihy, `react` pouze první a `xyz` zprávu o neshodě. Při psaní i po vymazání ověřte shodu hodnoty pole se shrnutím, které u prázdného dotazu zobrazí `(prázdný)`. Označte knihu, vymažte filtr a ověřte, že zůstala přečtená; opakované označení ji nepřepne zpět. Dočasně inicializujte `books` jako `[]` a zkontrolujte jinou zprávu, pak původní data vraťte. Rozepsaný text případného formuláře a rozbalení karty ponechte lokální, není-li požadováno jejich zachování po odebrání.
+
 ## Cvičení
 
 Nakreslete strom komponent, přiřaďte každé proměnné stavu jednoho vlastníka a šipkami zakreslete, kudy putují hodnoty a callbacky.

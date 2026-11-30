@@ -57,6 +57,24 @@ export const selectBooks = state => state.books.items;
 export default booksSlice.reducer;
 ```
 
+1. **0–4 min – příprava:** Navazujte na store z lekce 26 a Redux Toolkit 2. Vytvořte `src/booksSlice.js` a vložte do něj celou ukázku výše; `initialState` je záměrně prázdný. `added` očekává hotový objekt knihy s unikátním ID, `removed` a `markedRead` její ID.
+2. **4–8 min – připojení:** V `src/store.js` odstraňte dosavadní ruční `booksReducer`, místo něj vložte `import booksReducer from './booksSlice';` a ponechte `configureStore` s `reducer: { books: booksReducer, filter: filterReducer }`. Stávající dočasný `filterReducer` ponechte do cvičení. Klíč `books` musí souhlasit se selektorem v ukázce.
+3. **8–12 min – průchod:** Dočasně v `main.jsx` importujte `store` z `./store` a `{ added, removed, markedRead, selectBooks }` z `./booksSlice`. Spusťte:
+
+   ```js
+   const book = { id: 'book-1', title: 'RUR', author: 'Karel Čapek', read: false };
+   console.log(markedRead(book.id)); // type: 'books/markedRead', payload: 'book-1'
+   store.dispatch(added(book));
+   const before = store.getState();
+   store.dispatch(markedRead(book.id));
+   console.log(selectBooks(before), selectBooks(store.getState()));
+   store.dispatch(removed(book.id));
+   console.log(selectBooks(store.getState())); // []
+   ```
+
+   Porovnejte `read: false` v `before` a `read: true` v novém stavu; vysvětlete roli Immeru pouze uvnitř slice.
+4. **12–15 min – hranice:** Zkuste označit a odebrat `'book-999'` v prázdném seznamu a označit existující knihu dvakrát; obsah zůstane platný a opakované označení ponechá `true`. Přidání stejného ID dvakrát ukáže, že slice duplicity neodmítá. Pomocné dispatch a výpisy odstraňte. Ve cvičení nahraďte dočasný filtr samostatnou slice a ověřte oba klíče pomocí `getState()`.
+
 ## Cvičení
 
 V samostatném modulu vytvořte `filterSlice` se stavem `{ query: '' }`, akcí `setQuery` a selektorem `selectQuery`. Připojte oba reducery do store pod klíče `books` a `filter`.

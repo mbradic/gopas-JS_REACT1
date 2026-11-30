@@ -50,6 +50,24 @@ Zkuste také adresu `/books` zkopírovat do nového panelu. Tento scénář nevy
 
 Použijte již připravený router a zaregistrujte základní route.
 
+1. **0–2 min – příprava:** Pracujte v existujícím React projektu Moje knihovna, nikoli v tomto repozitáři s texty. Zkontrolujte `package.json` a místo, kde se vykresluje `App`. Následující importy používají React Router 6 (`react-router-dom`); pokud projekt router nemá, v adresáři aplikace spusťte `npm install react-router-dom@6`. Má-li připravený projekt jinou verzi, použijte její odpovídající importy a API. Spusťte projekt jeho vývojovým příkazem, např. `npm run dev`, a otevřete vypsanou adresu.
+2. **2–6 min – stránky a pravidla:** V `App.jsx` vytvořte malé komponenty `HomePage`, `BookListPage` a `NotFoundPage` (například s nadpisy „Úvod“, „Knihovna“ a „Stránka nenalezena“); místo druhé použijte existující seznam, pokud jej už máte. V souboru, který sestavuje routy, importujte `Routes`, `Route` a `Link` z `react-router-dom` a vložte následující obsah; v návratu komponenty musí `nav` a `Routes` tvořit jeden JSX kořen, například je obalte fragmentem `<>...</>`:
+
+   ```jsx
+   <nav>
+     <Link to="/">Úvod</Link>{' '}
+     <Link to="/books">Knihovna</Link>
+   </nav>
+   <Routes>
+     <Route path="/" element={<HomePage />} />
+     <Route path="/books" element={<BookListPage />} />
+     <Route path="*" element={<NotFoundPage />} />
+   </Routes>
+   ```
+
+   K obsahu `NotFoundPage` přidejte `<Link to="/">Zpět na úvod</Link>`. Je-li už aplikace obalena `BrowserRouter`, další nepřidávejte; jinak jej importujte ze stejného balíčku a jednou obalte `App` například v `main.jsx`.
+3. **6–10 min – ověření:** Klikněte z úvodu do knihovny a zpět, sledujte adresu i obsah a vyzkoušejte prohlížečové Zpět a Vpřed. Otevřete `/books` přímo a obnovte stránku; při serverové 404 vysvětlete nutnost fallbacku na vstupní HTML. Na `/neznama` ověřte záchytnou stránku a její odkaz. Navigace má zůstat viditelná na všech třech stránkách.
+
 ## Cvičení
 
 Přidejte domovskou stránku `/` a seznam knih `/books`. Ověřte odkazy v obou směrech a tlačítko Zpět v prohlížeči.

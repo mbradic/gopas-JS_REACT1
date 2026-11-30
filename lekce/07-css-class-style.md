@@ -41,6 +41,35 @@ U inline stylu lze stejně rozebrat hodnotu `progress = 50`: výraz pro šířku
 
 Připojte soubor CSS a použijte podmíněnou třídu pro přečtenou knihu.
 
+1. V `src/BookCard.css` připravte základní vzhled a odlišnou třídu pro přečtenou knihu:
+
+   ```css
+   .book-card { border: 1px solid #444; padding: 1rem; }
+   .book-card.is-read { border-width: 3px; }
+   ```
+
+2. V `src/App.jsx` importujte `./BookCard.css` a vytvořte ukázkový objekt knihy. Použijte třídu podle vlastnosti `read` a stav popište i textem:
+
+   ```jsx
+   import './BookCard.css';
+
+   const book = { id: 'book-1', title: 'R.U.R.', author: 'Karel Čapek', read: false };
+
+   export default function App() {
+     return (
+       <article className={book.read ? 'book-card is-read' : 'book-card'}>
+         <h2>{book.title}</h2>
+         <p>{book.author}</p>
+         <p>{book.read ? 'Přečteno' : 'Nepřečteno'}</p>
+       </article>
+     );
+   }
+   ```
+
+3. Uložte oba soubory a ověřte základní rámeček. Změňte `read` na `true`, uložte a ověřte silnější rámeček i text „Přečteno“.
+4. V inspektoru prohlížeče ukažte výsledné třídy a příslušná CSS pravidla. Vraťte `read` na `false` a ověřte, že stavová třída zmizí, ale základní vzhled zůstane.
+5. Vysvětlete rozdíl mezi třídou a objektem `style`: pro sdílený vzhled je zde vhodné CSS, zatímco vypočítanou hodnotu lze předat například jako `style={{ width: '50%' }}`.
+
 ## Cvičení
 
 Nastylujte kartu a pomocí třídy `is-read` odlište přečtené knihy. Stav vyjádřete také textem, aby význam nezávisel jen na barvě.

@@ -82,6 +82,12 @@ export default function App() {
 }
 ```
 
+1. Spusťte projekt z předchozí lekce. V `index.html` najděte `#root`, ve `src/main.jsx` ukažte import `App` a jeho předání `createRoot(...).render(...)`.
+2. V `src/App.jsx` nahraďte obsah ukázkou výše: nejprve vytvořte `Welcome`, poté ji vložte jako `<Welcome />` do návratové hodnoty `App`. Ponechte `App` jako výchozí export, aby jej vstupní modul mohl importovat.
+3. Soubor uložte a ověřte, že se zobrazí nadpis a uvítání. Změňte text uvítání a sledujte aktualizaci stránky.
+4. Vysvětlete, že import v `main.jsx` zpřístupňuje `App`, zatímco `Welcome` je zatím ve stejném souboru. Předveďte na výkladu relativní cestu pro samostatný modul; přesun `Welcome` ponechte účastníkům ve cvičení.
+5. Dočasně změňte použití `<Welcome />` například na `<MissingWelcome />` bez odpovídající definice, ukažte chybu v konzoli či překryvu, pak název opravte a ověřte funkční stránku.
+
 ## Cvičení
 
 Přesuňte `Welcome` do `src/Welcome.jsx` a importujte ji do `src/App.jsx`. Na stránce ponechte titulek, uvítání a krátký popis.

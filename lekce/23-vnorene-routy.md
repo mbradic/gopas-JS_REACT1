@@ -57,6 +57,11 @@ Vytvořte společný layout s navigací a místem pro vnořený obsah.
 </Route>
 ```
 
+1. **0–4 min – příprava:** Navazujte na lekci 22 a její jediný `BrowserRouter`; importujte `Outlet`, `Link`, `Route` a `Routes` z `react-router-dom` ve verzi 6. Ponechte `HomePage`, `BookListPage` a `NotFoundPage`. Pro tuto lekci vytvořte také dočasnou `BookDetailPage`, která vrací například `<p>Detail knihy</p>`; skutečné vyhledání doplníte v lekci 24.
+2. **4–10 min – layout:** V souboru s routami vytvořte `LibraryLayout` podle ukázky v teorii: obsahuje nadpis „Moje knihovna“, odkaz na `/books` a `<Outlet />`. Existující společný nadpis nebo navigaci knihovny přesuňte do layoutu, nekopírujte je do obou potomků. Odkaz na úvod z předchozí lekce ponechte dostupný.
+3. **10–15 min – strom:** V existujících `Routes` nahraďte samostatnou route `/books` výše uvedenou rodičovskou routou s indexem a `:bookId`. Routy `/` a `*` ponechte vedle ní. Pro vyzkoušení přidejte do seznamu dočasně `<Link to="/books/book-1">Detail knihy</Link>`; identifikátor je zde pouze ukázkový, nejde zatím o vyhledání dat.
+4. **15–20 min – ověření:** Na `/books` ukažte layout a seznam, kliknutím otevřete `/books/book-1` a ověřte stejný layout s dočasným detailem. Odkaz „Všechny knihy“ musí vrátit seznam; fungovat má i Zpět. Krátce odstraňte `Outlet`: zůstane layout, ale zmizí obsah potomka; pak jej vraťte. Otevřete `/books/book-1/dalsi` a ověřte záchytnou stránku; `/books/book-999` zatím odpovídá detailu, ne záchytné routě. Při přímém načtení závisí doručení aplikace na serverovém fallbacku.
+
 ## Cvičení
 
 Vložte seznam a detail do stejného rozvržení. Při přechodu mezi `/books` a detailem vždy zůstane vidět společná navigace.

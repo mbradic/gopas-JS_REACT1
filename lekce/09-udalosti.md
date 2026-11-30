@@ -71,7 +71,35 @@ Nechte účastníky opravit zápis `onClick={markRead(book.id)}` a vysvětlit, c
 
 ## Demonstrace
 
-Předveďte `onClick` a zpracování odeslání formuláře bez obnovení stránky.
+1. **Příprava (3 min):** Navažte na seznam a `BookCard` z minulé lekce, kde každá `book` má stabilní `id`. Otevřete konzoli prohlížeče. Ukázkové obsluhy zatím pouze vypisují zprávy, nemění příznak `read` ani seznam.
+2. **Kliknutí (6 min):** V rodiči, kde existuje `book`, předejte kartě `onMarkRead={id => console.log('Přečtená:', id)}`. Při mapování tedy použijte například `<BookCard key={book.id} book={book} onMarkRead={id => console.log('Přečtená:', id)} />`. V definici karty přijměte `{ book, onMarkRead }` a vedle tlačítka detailu přidejte:
+
+   ```jsx
+   <button type="button" onClick={() => onMarkRead(book.id)}>
+     Označit jako přečtenou
+   </button>
+   ```
+
+   Vysvětlete rozdíl oproti `onClick={onMarkRead(book.id)}`: tento chybný zápis by funkci volal už při vykreslení. Nechte správnou variantu v kódu.
+3. **Odeslání (7 min):** Do rodiče dočasně přidejte samostatný formulář a obsluhu. `event` je objekt události předaný Reactem; formulář zatím data neukládá:
+
+   ```jsx
+   function handleSubmit(event) {
+     event.preventDefault();
+     console.log('Formulář byl odeslán');
+   }
+   ```
+
+   ```jsx
+   <form onSubmit={handleSubmit}>
+     <label htmlFor="demo-title">Název</label>
+     <input id="demo-title" name="title" />
+     <button type="submit">Přidat knihu</button>
+     <button type="button" onClick={() => console.log('Nápověda')}>Nápověda</button>
+   </form>
+   ```
+
+4. **Ověření (4 min):** Po načtení a při otevření detailu nesmí přibýt výpis „Přečtená“. Klikněte postupně na označení obou knih a zkontrolujte jejich různá `id`. Odešlete formulář tlačítkem i Enterem v poli: vždy přibude jedna zpráva a stránka se neobnoví. Nápověda vypíše jen svou zprávu, nikoli zprávu o odeslání. Dočasný formulář po ukázce odstraňte, aby se v další lekci neduplikoval.
 
 ## Cvičení
 

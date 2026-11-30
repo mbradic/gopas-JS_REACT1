@@ -87,7 +87,31 @@ Nakonec diskutujte rozdíl mezi prázdnou knihovnou a hledáním bez výsledků.
 
 ## Demonstrace
 
-Přesuňte stav z podřízené komponenty do společného rodiče.
+1. **Příprava a výchozí stav (4 min):** V rodiči knihovny z lekce 12 ponechte existující `books`, formulář a obsluhy. Vedle seznamu vytvořte `SearchField` s vlastním `const [query, setQuery] = useState('')` a řízeným vstupem `<label>Hledat podle názvu <input value={query} onChange={event => setQuery(event.target.value)} /></label>`. Importujte `useState` z `react`. Vykreslete `<SearchField />` před seznamem: psaní zatím seznam nefiltruje, protože sourozenec jeho stav nevidí.
+2. **Vyzdvižení (6 min):** Řádek `const [query, setQuery] = useState('')` přesuňte z `SearchField` do rodiče, který vykresluje pole i seznam. Podřízenou komponentu změňte takto a odstraňte její původní lokální stav:
+
+   ```jsx
+   function SearchField({ query, onQueryChange }) {
+     return (
+       <label>Hledat podle názvu
+         <input value={query} onChange={event => onQueryChange(event.target.value)} />
+       </label>
+     );
+   }
+   ```
+
+   V rodiči použijte `<SearchField query={query} onQueryChange={setQuery} />`. Písmena nyní putují callbackem nahoru a aktuální hodnota dolů jako prop.
+3. **Filtr (6 min):** Před `return` rodiče vypočítejte následující hodnoty; předpokladem je řetězcový `title` každé knihy:
+
+   ```jsx
+   const normalizedQuery = query.trim().toLocaleLowerCase('cs');
+   const visibleBooks = books.filter(book =>
+     book.title.toLocaleLowerCase('cs').includes(normalizedQuery)
+   );
+   ```
+
+   V seznamu nahraďte `books.map` výrazem `visibleBooks.map`; stav `books` ani odvozený počet přečtených neměňte. Podmínku prázdného seznamu upravte tak, aby při `books.length === 0` zůstala zpráva „Knihovna je zatím prázdná“, při neprázdném `books` a `visibleBooks.length === 0` se zobrazilo „Žádné knihy neodpovídají hledání“ a jinak seznam.
+4. **Ověření (4 min):** Přidejte `Čaj` a `R.U.R.`; dotaz `  ČAJ  ` najde jen první knihu, `caj` nenajde žádnou (diakritika se neodstraňuje). Smazáním dotazu se vrátí obě. Při aktivním dotazu přidejte odpovídající knihu a ověřte, že se objeví. Otevřete detail, odfiltrujte jeho kartu a vraťte ji: místní stav odstraněné karty se obnoví a detail je zavřený. Nakonec ověřte rozdíl zpráv při prázdných `books` a při hledání bez výsledků.
 
 ## Cvičení
 

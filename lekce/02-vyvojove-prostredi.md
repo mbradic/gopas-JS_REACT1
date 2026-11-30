@@ -56,6 +56,12 @@ npm run dev
 
 U připraveného projektu jej nezakládejte znovu: v jeho adresáři nainstalujte závislosti a spusťte vývojový skript. Otevřete adresu vypsanou v terminálu. Chybu při zpracování zdrojového souboru hledejte v terminálu nebo v překryvu vývojového serveru, chybu za běhu v konzoli prohlížeče.
 
+1. V terminálu ověřte `node --version` a `npm --version` a porovnejte verzi Node.js s požadavky použité verze Vite. Pro novou aplikaci zvolte prázdné místo, kde složka `moje-knihovna` dosud neexistuje.
+2. Spusťte postupně příkazy výše; pokud nástroj položí doplňující otázky, zvolte React a JavaScript. U připraveného projektu přejděte do jeho složky a použijte jen instalaci a spuštění serveru.
+3. V `package.json` ukažte skript `dev` a závislosti. Otevřete adresu, kterou skutečně vypíše server, a nechte terminál běžet.
+4. V editoru změňte v `src/App.jsx` zobrazený nadpis, soubor uložte a ověřte změnu v prohlížeči. Upozorněte na rozdíl mezi uložením souboru a restartem serveru.
+5. Dočasně vynechte uzavírací značku JSX, uložte soubor a přečtěte hlášení v překryvu nebo terminálu. Chybu opravte, znovu uložte a ověřte, že aplikace funguje. Nakonec ukažte konzoli prohlížeče a ukončení serveru pomocí Ctrl+C.
+
 ## Cvičení
 
 Spusťte projekt, změňte titulek a zkuste dočasně vynechat uzavírací značku JSX. Podle hlášení chybu najděte a opravte.

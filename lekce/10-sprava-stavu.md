@@ -91,7 +91,35 @@ Nechte účastníky vlastními slovy popsat, proč výpis po setteru ještě vid
 
 ## Demonstrace
 
-Vytvořte stav počítadla a změňte jeho hodnotu pomocí setteru.
+1. **Příprava (2 min):** V běžícím projektu vytvořte dočasnou komponentu `Counter` a vykreslete ji v rodiči Moje knihovny. Importujte `useState` z `react`; počítadlo zatím představuje samostatný počet kliknutí, nikoli počet přečtených knih.
+2. **Jeden přírůstek (5 min):** Do `Counter` napište následující kód a klikněte na tlačítko při otevřené konzoli:
+
+   ```jsx
+   function Counter() {
+     const [count, setCount] = useState(0);
+     function handleClick() {
+       setCount(previous => previous + 1);
+       console.log('Hodnota v obsluze:', count);
+     }
+     return <button type="button" onClick={handleClick}>Počet: {count}</button>;
+   }
+   ```
+
+   Při prvním kliknutí se na obrazovce objeví 1, ale obsluha vypíše 0: její `count` pochází z předchozího vykreslení.
+3. **Dvě aktualizace (5 min):** Dočasně zavolejte v `handleClick` dvakrát `setCount(count + 1)` a od aktuálního čísla předpovězte výsledek jednoho kliknutí: zvýší se o 1. Nahraďte oba řádky dvěma voláními `setCount(previous => previous + 1)`; další kliknutí zvýší číslo o 2. Poté vraťte jedinou funkční aktualizaci. Pro nastavení známé hodnoty přidejte tlačítko `onClick={() => setCount(0)}` s textem „Vynulovat“.
+4. **Propojení s knihami (5 min):** V rodiči, kde již existují `books` a `setBooks` z `useState`, nahraďte konzolový callback z lekce 09 funkcí:
+
+   ```jsx
+   function markRead(id) {
+     setBooks(previous => previous.map(book =>
+       book.id === id ? { ...book, read: true } : book
+     ));
+   }
+   const readCount = books.filter(book => book.read).length;
+   ```
+
+   Předejte kartám `onMarkRead={markRead}` a zobrazte `Přečteno: {readCount}`. Karta dál volá callback s `book.id`; její text o přečtení odvoďte z `book.read`. Pokud seznam dosud není stavem, inicializujte jej pomocí `const [books, setBooks] = useState(initialBooks)` s existujícím polem `initialBooks`.
+5. **Ověření (3 min):** Vynulujte počítadlo a ověřte další kliknutí. Označte jednu ze dvou knih dvakrát: počet přečtených zůstane 1 a druhá kniha se nezmění. U prázdného seznamu je počet 0; volání `markRead` s neexistujícím `id` nezmění žádnou knihu. Dočasné počítadlo po ukázce odstraňte, aby nebylo zaměněno za odvozený počet.
 
 ## Cvičení
 

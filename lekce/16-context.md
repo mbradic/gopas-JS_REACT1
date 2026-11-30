@@ -91,6 +91,24 @@ Nakreslete `Library → BookList → BookCard` a požádejte skupinu najít komp
 
 Předávejte motiv nebo jazyk z poskytovatele do hlubší komponenty.
 
+1. **0–5 min – příprava:** Navazujte na `Library → BookList → BookCard` z lekcí 14–15. Nechte knihy a vyhledávání ve společném rodiči. Pro srovnání nejprve předejte `theme="light"` z `Library` přes `BookList` kartě; karta z lekce 14 přijímá jednotlivé props, proto k nim přidejte `theme` a vykreslete jej například jako text. Mezivrstvu nechte hodnotu pouze přeposílat.
+2. **5–12 min – context a vlastník:** Ve stejném souboru komponent importujte `createContext`, `useContext` a `useState` z Reactu a mimo komponenty deklarujte `const ThemeContext = createContext('light');`. V `Library` vytvořte `const [theme, setTheme] = useState('light');` a obalte vstup i seznam poskytovatelem:
+
+   ```jsx
+   <ThemeContext.Provider value={theme}>
+     <button type="button" onClick={() =>
+       setTheme(t => t === 'light' ? 'dark' : 'light')}>
+       Změnit motiv
+     </button>
+     <SearchBox query={query} onQueryChange={setQuery} />
+     <BookList books={visibleBooks} onMarkRead={markRead} />
+   </ThemeContext.Provider>
+   ```
+
+   Ostatní stavy, výpočet a prázdné zprávy z minulé lekce ponechte. Pokud komponenty sídlí v různých souborech, exportujte jediný `ThemeContext` ze samostatného souboru a importujte jej do poskytovatele i karty.
+3. **12–19 min – konzument:** Odstraňte prop `theme` z volání a parametrů `BookList` i `BookCard`. Na nejvyšší úrovni `BookCard` napište `const theme = useContext(ThemeContext);` a na její `<article>` nastavte ``className={`book-card ${theme}`}``. Přidejte do existujícího CSS například `.book-card.light { background: white; color: black; }` a `.book-card.dark { background: #222; color: white; }`. Název, autor a callback zůstávají props.
+4. **19–25 min – ověření:** Přepínejte tlačítkem a sledujte všechny karty; filtrování i označování knih musí fungovat jako předtím. Dočasně obalte pouze `BookList` vnořeným `<ThemeContext.Provider value="dark">` a ověřte, že karty používají nejbližšího poskytovatele. Pak vnoření odeberte. Pro kontrolu záložní hodnoty dočasně vykreslete samostatnou kartu mimo poskytovatele s potřebnými props: má třídu `light`. Motiv se po obnovení stránky vrátí na výchozí hodnotu; persistenci zde nezavádějte.
+
 ## Cvičení
 
 Přepínejte světlý a tmavý motiv nad seznamem. Ověřte, že karty reagují na změnu a že `BookList` nemusí motiv přijímat ani předávat.

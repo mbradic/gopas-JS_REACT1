@@ -43,6 +43,12 @@ Vykreslete seznam a předejte každé položce její identifikátor jako klíč.
 </ul>
 ```
 
+1. V `src/App.jsx` připravte pole alespoň dvou knih se stabilními řetězcovými ID, například `{ id: 'book-1', title: 'R.U.R.', author: 'Karel Čapek', read: false }` a druhý objekt s jiným ID.
+2. Ve vráceném `main` vytvořte `ul` a vložte do něj výše uvedený výraz s `map`. Vysvětlete, že každé volání callbacku vrací jednu položku `li`.
+3. Uložte soubor a ověřte, že seznam obsahuje oba názvy. Změňte pořadí objektů v poli, přidejte další knihu a jednu odeberte; ověřte počet a pořadí prvků.
+4. U každé položky ukažte `key={book.id}`. Porovnejte totožnost knihy s její měnící se pozicí v poli a vysvětlete, proč klíč nesmí vznikat náhodně při každém vykreslení.
+5. Nahraďte pole dočasně `[]` a ověřte, že se žádná položka nevykreslí; poté data vraťte. Pro zprávu o prázdném seznamu připomeňte podmínku z předchozí lekce.
+
 ## Cvičení
 
 Vykreslete čtyři knihy a změňte jejich pořadí. Každé knize musí zůstat její původní klíč.

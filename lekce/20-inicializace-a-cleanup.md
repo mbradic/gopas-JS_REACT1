@@ -112,6 +112,21 @@ useEffect(() => {
 }, []);
 ```
 
+1. **0–5 min – příprava:** V prohlížečovém projektu Moje knihovna importujte `useState` a `useEffect` z Reactu. Vedle seznamu dočasně připojte komponentu `WindowWidth`. Počáteční `null` znamená, že efekt ještě nezjistil šířku, a nevyžaduje `window` při renderu.
+2. **5–13 min – postupné psaní:** Vytvořte komponentu a na označené místo vložte celý efekt z ukázky výše. Vysvětlete úvodní čtení, přihlášení a odebrání téže funkce.
+
+   ```jsx
+   function WindowWidth() {
+     const [width, setWidth] = useState(null);
+     // Sem vložte ukázkový useEffect z této demonstrace.
+     return <p>Šířka okna: {width === null ? 'zjišťuji…' : `${width} px`}</p>;
+   }
+   ```
+
+   Do rodiče přidejte `const [showWidth, setShowWidth] = useState(true);` a vykreslete tlačítko s `onClick={() => setShowWidth(s => !s)}` a `{showWidth && <WindowWidth />}`. Při vypnutí se komponenta odebere ze stromu.
+3. **13–20 min – kontrola cleanupu:** Do `updateWidth` dočasně vložte `console.log('resize/počáteční čtení')`, po přihlášení `console.log('přihlášeno')` a do cleanupu před `removeEventListener` `console.log('odhlášeno')`; pro více příkazů použijte v cleanupu složené závorky. Měňte velikost okna, několikrát komponentu odeberte a vraťte. Při odebrané komponentě změna okna nesmí vypsat reakci této instance; po návratu má jedna událost vyvolat jednu reakci. Úvodní volání také loguje, odlišujte je od události.
+4. **20–25 min – hranice:** Ukažte páry přihlášení/odhlášení i při případném dodatečném cyklu Strict Mode, nikoli pevný počet všech logů. Pro kontrast krátce skryjte komponentu pomocí CSS místo podmíněného odebrání: posluchač zůstává aktivní. Poté vraťte podmíněné odebrání a odstraňte diagnostické logy; při opětovném vložení musí být hned vidět aktuální šířka.
+
 ## Cvičení
 
 Zobrazte šířku okna v komponentě se stavem `width`. Komponentu několikrát skryjte a znovu zobrazte a ověřte, že na změnu velikosti nereagují staré posluchače.
