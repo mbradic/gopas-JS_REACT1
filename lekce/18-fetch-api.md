@@ -1,5 +1,7 @@
 # Fetch API
 
+**Čas:** 25 min teorie · 25 min demonstrace · 25 min cvičení (75 min celkem)
+
 ## Teorie
 
 `fetch` vrací příslib odpovědi. Síťová chyba příslib zamítne, ale HTTP odpověď s chybovým statusem jej obvykle splní, proto před převodem těla zkontrolujte `response.ok`.

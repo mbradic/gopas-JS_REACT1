@@ -1,5 +1,7 @@
 # Správa stavu
 
+**Čas:** 20 min teorie · 20 min demonstrace · 20 min cvičení (60 min celkem)
+
 ## Teorie
 
 `useState` vrací hodnotu pro aktuální vykreslení a setter, který požádá React o další vykreslení. Jestliže nová hodnota závisí na předchozí, použijte funkční zápis, například `setCount(count => count + 1)`. Pole a objekty ve stavu neměňte přímo: pro označení knihy použijte `map` a nahraďte jen odpovídající objekt kopií s `read: true`.

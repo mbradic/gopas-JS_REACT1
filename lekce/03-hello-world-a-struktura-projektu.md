@@ -1,5 +1,7 @@
 # Hello World a struktura projektu
 
+**Čas:** 20 min teorie · 25 min demonstrace · 25 min cvičení (70 min celkem)
+
 ## Teorie
 
 V projektu založeném přes Vite obsahuje `index.html` prvek `#root`. Vstupní modul `src/main.jsx` přes `createRoot` z `react-dom/client` připojí do tohoto prvku komponentu `<App />`. Každou větší část obrazovky můžete přesunout do vlastního modulu a importovat ji do aplikace. Názvy komponent začínejte velkým písmenem, aby je JSX odlišilo od HTML značek.

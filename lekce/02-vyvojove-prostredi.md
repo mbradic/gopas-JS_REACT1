@@ -1,5 +1,7 @@
 # Vývojové prostředí
 
+**Čas:** 15 min teorie · 20 min demonstrace · 15 min cvičení (50 min celkem)
+
 ## Teorie
 
 Node.js umožňuje spouštět nástroje projektu mimo prohlížeč, npm spravuje závislosti a spouští skripty z `package.json`. Pro nový projekt lze použít Vite:

@@ -1,5 +1,7 @@
 # Vnořené routy
 
+**Čas:** 15 min teorie · 20 min demonstrace · 20 min cvičení (55 min celkem)
+
 ## Teorie
 
 Rodičovská route může vykreslit sdílené rozvržení. Komponenta `LibraryLayout` zobrazí navigaci a `<Outlet />` jako místo pro aktuálního potomka. Indexová route je výchozí obsah na adrese rodiče; relativní cesta potomka se připojí za cestu rodiče.

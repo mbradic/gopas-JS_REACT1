@@ -1,5 +1,7 @@
 # Store provider a funkcionální modul
 
+**Čas:** 10 min teorie · 10 min demonstrace · 15 min cvičení (35 min celkem)
+
 ## Teorie
 
 Vytvořte store jednou, mimo komponenty, a v `src/main.jsx` obalte aplikaci pomocí `<Provider store={store}>`. `Provider`, `useSelector` a `useDispatch` pocházejí z `react-redux`. V komponentě pak čtěte knihy a dotaz přes `useSelector(selectBooks)` a `useSelector(selectQuery)`. Pro změnu dotazu použijte `dispatch(setQuery(event.target.value))`, kde `dispatch` vrací `useDispatch()`.

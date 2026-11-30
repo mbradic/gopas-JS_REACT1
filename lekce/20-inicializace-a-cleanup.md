@@ -1,5 +1,7 @@
 # Inicializace a cleanup
 
+**Čas:** 25 min teorie · 25 min demonstrace · 25 min cvičení (75 min celkem)
+
 ## Teorie
 
 Efekt synchronizuje komponentu s něčím mimo React, například s událostí prohlížeče. Před novým spuštěním efektu při změně závislostí a při odebrání komponenty React zavolá cleanup. Posluchač odeberte se stejnou funkcí, kterou jste přihlásili. Ve vývojovém režimu se Strict Mode může cyklus přihlášení a úklidu zopakovat, aby odhalil chybějící cleanup.

@@ -1,5 +1,7 @@
 # Formuláře
 
+**Čas:** 20 min teorie · 25 min demonstrace · 25 min cvičení (70 min celkem)
+
 ## Teorie
 
 Řízené pole má hodnotu ve stavu komponenty: `<input value={title} onChange={event => setTitle(event.target.value)} />`. Při odeslání zabraňte obnovení stránky, zkontrolujte `title.trim()` a při prázdném názvu zobrazte u pole srozumitelnou chybu. Hodnoty vymažte až po úspěšném přidání. Ke každému vstupu přiřaďte viditelný popisek.

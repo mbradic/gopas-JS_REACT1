@@ -1,5 +1,7 @@
 # Asynchronní funkce a React
 
+**Čas:** 25 min teorie · 30 min demonstrace · 30 min cvičení (85 min celkem)
+
 ## Teorie
 
 `async` funkce vrací příslib a `await` čeká uvnitř této funkce, aniž by blokoval vykreslování stránky. Požadavek vyvolaný kliknutím patří do obsluhy události. Má-li se seznam načíst po zobrazení komponenty nebo po změně URL, spusťte požadavek v efektu. Funkci předanou `useEffect` neoznačujte `async`: musí vrátit úklidovou funkci nebo nic, nikoli příslib.

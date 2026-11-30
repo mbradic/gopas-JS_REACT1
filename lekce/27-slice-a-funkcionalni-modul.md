@@ -1,5 +1,7 @@
 # Slice a funkcionální modul
 
+**Čas:** 10 min teorie · 15 min demonstrace · 15 min cvičení (40 min celkem)
+
 ## Teorie
 
 Slice seskupí počáteční stav, redukce a generované tvůrce akcí související s jednou oblastí aplikace. Z modulu exportujte potřebné akce, reducer pro store a případně selektory. `createSlice` používá Immer: přiřazení do pracovní kopie v jeho redukcích vytvoří neměnnou aktualizaci. Mimo tuto pracovní kopii stav přímo neměňte.
