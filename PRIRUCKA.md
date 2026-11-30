@@ -8,6 +8,8 @@ Osnova vychází z kurzu [React I: Základy na webu GOPAS](https://www.gopas.cz/
 
 Každý den tvoří dva 180minutové bloky. V každém bloku je 160 minut výuky a dvě desetiminutové přestávky, přibližně po hodině. Čas každého tématu je rozdělen na teorii, demonstraci školitele a samostatné cvičení účastníka; součty v řádcích i blocích odpovídají uvedenému rozsahu.
 
+Za rozvrhem najdete výukové kapitoly ve stejném pořadí jako témata v tabulkách. Příklady a cvičení postupně rozšiřují aplikaci „Moje knihovna“.
+
 | Den | Blok 1 | Blok 2 |
 |---|---|---|
 | Pondělí | Úvod a první aplikace | Prezentace dat |
@@ -103,6 +105,59 @@ Každý den tvoří dva 180minutové bloky. V každém bloku je 160 minut výuky
 | Akce a reducery (45 min) | 15 min — událost jako požadavek na změnu a redukce stavu | 15 min — přidání knihy a změna příznaku přečtení | 15 min — doplňte akce a redukci pro přidání, odebrání a označení knihy |
 | Slice a funkcionální modul (40 min) | 10 min — seskupení stavu a související logiky do slice/modulu | 15 min — vytvoření slice pro knihy a napojení redukce | 15 min — přidejte filtr knih do samostatného slice a načtěte hodnoty přes selektor |
 | Store provider a funkcionální modul (35 min) | 10 min — zpřístupnění store stromu komponent a oddělení modulů | 10 min — obalení aplikace providerem a čtení/zápis stavu z komponenty | 15 min — napojte seznam a ovládací prvek filtru na store; ověřte, že změna filtru aktualizuje zobrazené knihy |
+
+## Výukové kapitoly
+
+
+Ukázky postupně přidávají knihy, vyhledávání, načítání z API a navigaci. Knihu reprezentuje objekt s vlastnostmi `id` (řetězec), `title`, `author` a `read` (boolean). Samostatné úryvky ukazují vždy jen kód potřebný k právě probíranému tématu.
+
+
+### Pondělí: první aplikace a prezentace dat
+
+- [Co je React](lekce/01-co-je-react.md)
+- [Vývojové prostředí](lekce/02-vyvojove-prostredi.md)
+- [Hello World a struktura projektu](lekce/03-hello-world-a-struktura-projektu.md)
+- [JSX](lekce/04-jsx.md)
+- [Podmíněné renderování](lekce/05-podminene-renderovani.md)
+- [Opakované renderování](lekce/06-opakovane-renderovani.md)
+- [CSS, class, style](lekce/07-css-class-style.md)
+
+
+### Úterý: interakce, stav a formuláře
+
+- [Interakce s uživatelem](lekce/08-interakce-s-uzivatelem.md)
+- [Události](lekce/09-udalosti.md)
+- [Správa stavu](lekce/10-sprava-stavu.md)
+- [Formuláře](lekce/11-formulare.md)
+- [Prezentace dat a formulář jako celek](lekce/12-prezentace-dat-a-formular-jako-celek.md)
+
+
+### Středa: vlastnictví a sdílení stavu
+
+- [Stav komponenty](lekce/13-stav-komponenty.md)
+- [Properties](lekce/14-properties.md)
+- [Volba umístění stavu](lekce/15-volba-umisteni-stavu.md)
+- [Context](lekce/16-context.md)
+- [Externí state managery](lekce/17-externi-state-managery.md)
+
+
+### Čtvrtek: backend a hooky
+
+- [Fetch API](lekce/18-fetch-api.md)
+- [Asynchronní funkce a React](lekce/19-asynchronni-funkce-a-react.md)
+- [Inicializace a cleanup](lekce/20-inicializace-a-cleanup.md)
+- [Užitečné hooky](lekce/21-uzitecne-hooky.md)
+
+
+### Pátek: navigace a React Redux
+
+- [React Router](lekce/22-react-router.md)
+- [Vnořené routy](lekce/23-vnorene-routy.md)
+- [Parametrické routy](lekce/24-parametricke-routy.md)
+- [Store](lekce/25-store.md)
+- [Akce a reducery](lekce/26-akce-a-reducery.md)
+- [Slice a funkcionální modul](lekce/27-slice-a-funkcionalni-modul.md)
+- [Store provider a funkcionální modul](lekce/28-store-provider-a-funkcionalni-modul.md)
 
 ## Závěrečné ověření výsledku
 
