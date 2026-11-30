@@ -4,7 +4,29 @@
 
 ## Teorie
 
-Slice seskupí počáteční stav, redukce a generované tvůrce akcí související s jednou oblastí aplikace. Z modulu exportujte potřebné akce, reducer pro store a případně selektory. `createSlice` používá Immer: přiřazení do pracovní kopie v jeho redukcích vytvoří neměnnou aktualizaci. Mimo tuto pracovní kopii stav přímo neměňte.
+Slice v Redux Toolkitu seskupuje počáteční stav, pravidla jeho změn a generované tvůrce akcí pro jednu oblast aplikace. Funkcionální modul může vedle slice obsahovat i selektory, které popisují čtení dané oblasti. V Moje knihovna tak například oddělíme práci s knihami od práce s vyhledávacím dotazem. Komponenta nemusí znát konkrétní řetězec akčního typu ani ručně sestavovat každý akční objekt.
+
+`createSlice` dostane `name`, `initialState` a objekt `reducers`. Pro redukci `markedRead` ve slice pojmenované `books` vygeneruje tvůrce `markedRead(id)` s typem `books/markedRead` a předanou hodnotou v `payload`. Výsledný `booksSlice.reducer` předáme do konfigurace store. Jméno slice určuje prefix generovaných typů akcí, ale samo neurčuje umístění stavu: kořenový klíč určí až konfigurace `reducer: { books: booksReducer }`.
+
+### Pracovní kopie a neměnnost
+
+V redukcích vytvořených pomocí `createSlice` Redux Toolkit používá Immer. Ten poskytne pracovní kopii neboli *draft*: zápis `state.items.push(action.payload)` nebo `book.read = true` zde popisuje změnu, z níž vznikne nový neměnný stav. Původní stav se nezmění. Stejný zápis v obyčejném reduceru bez Immeru, v komponentě nebo na objektu získaném ze store by bezpečný nebyl.
+
+V jedné redukci buď měňte draft, nebo vraťte náhradní stav; nedělejte obojí. Například při nahrazení celé větve vraťte nový objekt, samotné přiřazení `state = novyStav` lokální proměnnou nepřepíše stav ve store. Pozor také na zkrácenou šipkovou funkci s `push`: její implicitně vrácená nová délka pole by se pletla s návratovou hodnotou reduceru. Blok s `{ ... }` v demonstraci tento problém nemá.
+
+Pravidla čistoty stále platí. Immer neospravedlňuje síťové požadavky ani náhodná ID uvnitř reduceru. Novou knihu s hotovým ID předáme jako payload; u odebrání a označení předáme ID. Pokud `find` knihu nenajde, podmínka v demonstraci zabrání přístupu k vlastnosti `undefined`. Požadavek na přidání stejného ID dvakrát by naopak uvedený kód sám neodmítl; pravidlo jedinečnosti musí být součástí návrhu a případné validace.
+
+### Veřejné rozhraní modulu
+
+Z modulu exportujeme generované akce, reducer pro konfiguraci store a případně selektory. Selektor je funkce, která přijímá kořenový stav a vrací požadovanou hodnotu: `state => state.books.items`. Díky ní mohou komponenty číst knihy přes pojmenované rozhraní. Selektor však musí odpovídat skutečnému klíči `books` v konfiguraci; změna struktury stavu vyžaduje úpravu selektoru.
+
+Slice filtrů může mít počáteční stav `{ query: '' }` a redukci `setQuery(state, action)`, která nastaví `state.query = action.payload`. Vygenerovaná akce ponese typ `filter/setQuery`, pokud má slice `name: 'filter'`. Selektor `selectQuery` přistupuje ke `state.filter.query` po připojení reduceru pod klíč `filter`. Filtrovaný seznam není třeba ukládat jako další kopii: v další lekci jej odvodíme z knih a dotazu.
+
+Při kontrole modulu sledujte celý řetězec: exportovaná akce vytvoří objekt, store jej předá reduceru a selektor přečte výsledek z kořenového stavu. Slice tedy organizuje související pravidla, ale sama o sobě ještě nepřipojuje komponenty k Reactu ani neodesílá akce.
+
+**Otázky pro účastníky:** Co určuje `books/markedRead` a co určuje cestu `state.books`? Proč lze uvnitř slice použít `push`, ale nelze takto měnit výsledek `getState()`? Jak se zachová redukce při chybějícím ID?
+
+**Možné rozvržení 10 minut:** 0–3 minuty spojte pravidla a akce do slice; 3–6 minut vysvětlete Immer a rozdíl mezi draftem a běžným stavem; 6–8 minut ukažte exporty a selektor; 8–10 minut navrhněte filtr. Demonstrace vytvoří knihovní slice a cvičení obdobně vytvoří slice filtru.
 
 ## Demonstrace
 
